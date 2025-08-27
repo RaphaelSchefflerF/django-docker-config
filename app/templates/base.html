@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Django Upload{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h1 class="nav-title">📁 Django Upload</h1>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Upload</a>
+                <a href="/files/" class="nav-link">Arquivos</a>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="main-container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <script>
+        // Show selected file name
+        document.addEventListener('DOMContentLoaded', function() {
+            const fileInput = document.getElementById('file');
+            const fileLabel = document.querySelector('.file-label');
+            const fileIcon = document.querySelector('.file-icon');
+            const fileText = document.querySelector('.file-text');
+            
+            if (fileInput && fileLabel && fileIcon && fileText) {
+                fileInput.addEventListener('change', function() {
+                    if (this.files && this.files.length > 0) {
+                        const fileName = this.files[0].name;
+                        const fileSize = (this.files[0].size / 1024 / 1024).toFixed(2);
+                        
+                        // Update icon and text
+                        fileIcon.textContent = '✅';
+                        fileText.innerHTML = `
+                            <strong>${fileName}</strong><br>
+                            <small>${fileSize} MB</small>
+                        `;
+                        
+                        // Add selected class for styling
+                        fileLabel.classList.add('file-selected');
+                    } else {
+                        // Reset to original state
+                        fileIcon.textContent = '📎';
+                        fileText.textContent = 'Escolher arquivo';
+                        fileLabel.classList.remove('file-selected');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>

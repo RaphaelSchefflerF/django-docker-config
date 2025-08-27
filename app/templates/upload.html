@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload - Django Upload{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 class="card-title">📤 Upload de Arquivo</h2>
+    <p class="card-description">Selecione um arquivo para fazer upload no servidor</p>
+    
+    <form method="post" enctype="multipart/form-data" class="upload-form">
+        <div class="file-input-container">
+            <input type="file" name="file" id="file" required class="file-input">
+            <label for="file" class="file-label">
+                <span class="file-icon">📎</span>
+                <span class="file-text">Escolher arquivo</span>
+            </label>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">
+            <span>🚀</span>
+            Enviar Arquivo
+        </button>
+    </form>
+    
+    <div class="info-box">
+        <p><strong>💡 Dica:</strong> Tamanho máximo: 50MB</p>
+        <p>Formatos suportados: Todos os tipos de arquivo</p>
+    </div>
+</div>
+{% endblock %}

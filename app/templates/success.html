@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block title %}Sucesso - Django Upload{% endblock %}
+
+{% block content %}
+<div class="card success-card">
+    <div class="success-icon">✅</div>
+    <h2 class="card-title">Arquivo Enviado com Sucesso!</h2>
+    <p class="card-description">Seu arquivo foi salvo no servidor com segurança.</p>
+    
+    <div class="action-buttons">
+        <a href="/" class="btn btn-primary">
+            <span>📤</span>
+            Enviar Outro
+        </a>
+        <a href="/files/" class="btn btn-secondary">
+            <span>📂</span>
+            Ver Arquivos
+        </a>
+    </div>
+</div>
+{% endblock %}

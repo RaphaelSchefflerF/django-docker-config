@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Arquivos - Django Upload{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2 class="card-title">📂 Arquivos Enviados</h2>
+    <p class="card-description">Lista de todos os arquivos enviados para o servidor</p>
+    
+    {% if files %}
+        <div class="files-grid">
+            {% for file in files %}
+            <div class="file-item">
+                <div class="file-icon-large">📄</div>
+                <div class="file-info">
+                    <h3 class="file-name">{{ file }}</h3>
+                    <a href="/media/{{ file }}" target="_blank" class="btn btn-secondary">
+                        <span>👁️</span>
+                        Ver Arquivo
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">📭</div>
+            <h3>Nenhum arquivo encontrado</h3>
+            <p>Faça upload do seu primeiro arquivo!</p>
+            <a href="/" class="btn btn-primary">
+                <span>📤</span>
+                Fazer Upload
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
